@@ -17,6 +17,8 @@ A library update passes its own checks but can still break an app that uses it. 
 
 Bring your own agent or solve a task by hand. The local grader needs no model API key and uploads no answers. Public examples are practice material. Treat the tracks as separate experiments.
 
+Try the [ties-to-even rounding exercise](docs/tenths-ties-to-even.md) for unscored integer arithmetic practice.
+
 ## A first result in your terminal
 
 From a trusted checkout with Python 3.11 or newer, run the following offline example.
