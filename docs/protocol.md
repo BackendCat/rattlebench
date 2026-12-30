@@ -41,7 +41,7 @@ Separate agent work time from grader time. A cold build may verify the core libr
 
 An exit code of 1 counts as `unproved` only when a Rattle proof diagnostic
 names a function, gives its source location and includes a named goal with
-a line and statement. A dependency failure followed by `goal pending` now
+a statement. A dependency failure followed by `goal pending` now
 counts as `error`. Earlier graders accepted a line starting with `goal`
 and another word. Keep those reports as recorded. The benchmark fingerprint
 includes the grader, so regrade both runs together for a new comparison.

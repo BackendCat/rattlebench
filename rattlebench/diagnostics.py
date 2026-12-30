@@ -5,14 +5,16 @@ import re
 
 # A diagnostic starts with the function and its source location. Only indented
 # lines and numbered source excerpts belong to it, never the next Bazel error.
+# The compiler has two headings: one for a tactic that fails, one for a function without a tactic.
 PROOF = re.compile(
-    r"^error: `[^`\n]+` has goals that its tactic doesn't prove\n"
+    r"^error: `[^`\n]+` has goals that (?:its tactic doesn't prove|proofs/ doesn't answer)\n"
     r"[ \t]+--> .+:[0-9]+:[0-9]+\n"
     r"(?:(?:[ \t]|[0-9]+ \|).*\n?)*",
     re.MULTILINE,
 )
+# A goal of derived code has no line.
 GOAL = re.compile(
-    r"^[ \t]+goal ([^\s,]+), line ([0-9]+)[ \t]*:[ \t]*(?:\n[ \t]+(?=⟦))?(\S.*)$",
+    r"^[ \t]+goal ([^\s,]+)(?:, line ([0-9]+))?[ \t]*:[ \t]*(?:\n[ \t]+(?=⟦))?(\S.*)$",
     re.MULTILINE,
 )
 ARGUMENT = re.compile(r"`known\.args\.([a-z][a-z0-9_]*)` = `([0-9]+)`")
@@ -38,7 +40,7 @@ def _goals_in(log: str) -> list[dict]:
                 values.update(ARGUMENT.findall(line))
         goals.append({
             "name": match[1],
-            "line": int(match[2]),
+            "line": int(match[2]) if match[2] else None,
             "statement": match[3].split(" where ", 1)[0].strip(),
             "reported_arguments": values,
         })

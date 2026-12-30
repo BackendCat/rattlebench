@@ -103,6 +103,8 @@ class GradingTests(unittest.TestCase):
                 (1, header + location + "    goal returns, line 6 :\n      -- note", "error"),
                 (1, header + location + dependency + goal, "error"),
                 (1, proof.replace(": b + result = a", ":\n      ⟦b + result ≡ a⟧"), "unproved"),
+                (1, proof.replace("its tactic doesn't prove", "proofs/ doesn't answer"), "unproved"),
+                (1, proof.replace(", line 6", ""), "unproved"),
                 (1, "failed to download module", "error"),
                 (1, "syntax error", "error"),
                 (37, proof, "error"),
